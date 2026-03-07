@@ -2,7 +2,7 @@
 
 Detect AI-generated slop on the web. Analyzes any URL for signals of low-quality, AI-produced content—em-dash overuse, hedge phrases, listicle structure, generic openings, missing authorship—and returns a scored breakdown of why a page looks like slop.
 
-![App icon](./screenshot.png)
+![App icon](./screenshot-chrome-ext.png)
 ---
 
 ## What's in this repo
