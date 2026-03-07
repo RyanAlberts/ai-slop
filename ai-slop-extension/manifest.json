@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "AI Slop",
+  "version": "0.4.0",
+  "description": "Detect AI-generated slop in web content. One-tap page analysis and annotations.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "action": {
+    "default_title": "Analyze page for AI slop"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

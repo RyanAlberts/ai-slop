@@ -1,0 +1,15 @@
+{
+  "name": "ai-slop-extension",
+  "version": "0.4.0",
+  "description": "Chrome extension to detect AI-generated slop in web content",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "ai-slop-detector": "file:../ai-slop-detector"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.3"
+  }
+}

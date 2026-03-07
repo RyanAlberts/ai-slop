@@ -1,0 +1,3 @@
+# Add dashboard.png and annotation-view.png after running the app.
+# dashboard.png: home page — URL input, featured egregious card, recent list.
+# annotation-view.png: /analysis?url=... — main content + sidebar with annotation cards.

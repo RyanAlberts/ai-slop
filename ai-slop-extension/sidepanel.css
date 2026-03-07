@@ -1,0 +1,294 @@
+/* AI Slop side panel — slop-first, distinct typography and colors */
+:root {
+  --slop-bg: #1a1b26;
+  --slop-fg: #c0caf5;
+  --slop-accent: #7aa2f7;
+  --slop-muted: #565f89;
+  --slop-slop: #f7768e;
+  --slop-human: #9ece6a;
+  --slop-borderline: #e0af68;
+  --slop-card-bg: #24283b;
+  --slop-card-border: #3b4261;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--slop-bg);
+  color: var(--slop-fg);
+  min-height: 100vh;
+}
+
+#root {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  color: var(--slop-fg);
+}
+
+.panel-url,
+.panel-meta {
+  margin: 0 0 0.5rem;
+  color: var(--slop-muted);
+  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Loading */
+.panel-loading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.panel-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--slop-muted);
+  border-top-color: var(--slop-accent);
+  border-radius: 50%;
+  animation: panel-spin 0.7s linear infinite;
+}
+
+@keyframes panel-spin {
+  to { transform: rotate(360deg); }
+}
+
+.panel-loading {
+  color: var(--slop-muted);
+  margin: 0;
+}
+
+/* Error */
+.panel-error-wrap {
+  margin: 0.5rem 0;
+}
+
+.panel-error {
+  color: var(--slop-slop);
+  margin: 0 0 0.75rem;
+}
+
+.panel-error-hint {
+  color: var(--slop-muted);
+  font-size: 0.8125rem;
+  margin: 0 0 0.75rem;
+}
+
+.panel-try-again {
+  background: var(--slop-card-bg);
+  color: var(--slop-fg);
+  border: 1px solid var(--slop-card-border);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.panel-try-again:hover {
+  background: var(--slop-card-border);
+}
+
+/* Score and verdict */
+.panel-score-block {
+  margin: 0.75rem 0;
+}
+
+.panel-score {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.score-value.score-high { color: var(--slop-slop); }
+.score-value.score-mid { color: var(--slop-borderline); }
+.score-value.score-low { color: var(--slop-human); }
+
+.panel-verdict {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.panel-verdict.verdict-slop { color: var(--slop-slop); }
+.panel-verdict.verdict-human { color: var(--slop-human); }
+.panel-verdict.verdict-borderline { color: var(--slop-borderline); }
+
+.panel-confidence {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--slop-muted);
+}
+
+/* Annotation cards */
+.panel-annotations {
+  margin-top: 1.25rem;
+}
+
+.panel-annotations-title {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  color: var(--slop-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.panel-annotation-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.panel-annotation-card {
+  background: var(--slop-card-bg);
+  border: 1px solid var(--slop-card-border);
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.annotation-label {
+  font-weight: 600;
+  color: var(--slop-fg);
+  font-size: 0.9375rem;
+  margin-bottom: 0.25rem;
+}
+
+.annotation-strength {
+  font-size: 0.75rem;
+  color: var(--slop-muted);
+  margin-bottom: 0.35rem;
+}
+
+.annotation-explanation {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--slop-fg);
+}
+
+.annotation-snippet {
+  margin: 0;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--slop-muted);
+  background: var(--slop-bg);
+  border-left: 3px solid var(--slop-accent);
+  border-radius: 0 4px 4px 0;
+  overflow-wrap: break-word;
+}
+
+/* Get full explanation */
+.panel-full-explanation-wrap {
+  margin-top: 1.25rem;
+}
+
+.panel-get-full-explanation {
+  background: var(--slop-card-bg);
+  color: var(--slop-fg);
+  border: 1px solid var(--slop-card-border);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.panel-get-full-explanation:hover {
+  background: var(--slop-card-border);
+}
+
+.panel-full-analysis {
+  margin-top: 0.5rem;
+}
+
+/* Page changed banner */
+.panel-page-changed-banner {
+  background: var(--slop-card-bg);
+  border: 1px solid var(--slop-borderline);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel-page-changed-banner p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.panel-page-changed-banner .panel-try-again {
+  margin-left: 0.25rem;
+}
+
+.panel-signals-empty {
+  margin: 0;
+  color: var(--slop-muted);
+  font-size: 0.875rem;
+}
+
+/* Settings: deeper analysis URL */
+.panel-settings-wrap {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--slop-card-border);
+}
+
+.panel-settings-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--slop-muted);
+  margin-bottom: 0.25rem;
+}
+
+.panel-settings-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--slop-muted);
+  margin-bottom: 0.5rem;
+}
+
+.panel-settings-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.panel-settings-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--slop-card-bg);
+  border: 1px solid var(--slop-card-border);
+  color: var(--slop-fg);
+  padding: 0.4rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 4px;
+}
+
+.panel-settings-input::placeholder {
+  color: var(--slop-muted);
+}
+
+.panel-settings-save {
+  background: var(--slop-accent);
+  color: var(--slop-bg);
+  border: none;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.panel-settings-save:hover {
+  filter: brightness(1.1);
+}
